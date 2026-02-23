@@ -6,6 +6,7 @@ const initialState = {
   searchText: "",
   filter: "all",
   theme: "light",
+  editTodo: null,
 };
 
 const todoSlice = createSlice({
@@ -42,6 +43,20 @@ const todoSlice = createSlice({
     toggleTheme: (state) => {
       state.theme = state.theme === "light" ? "dark" : "light";
     },
+    deleteTodo: (state, action) => {
+      state.todos = state.todos.filter((todo) => todo.id !== action.payload);
+    },
+    startEdit: (state, action) => {
+      state.editTodo = action.payload;
+      state.isModalOpen = true;
+    },
+    updateTodo: (state, action) => {
+      state.todos = state.todos.map((todo) =>
+        todo.id === action.payload.id ? action.payload : todo,
+      );
+      state.editTodo = null;
+      state.isModalOpen = false;
+    },
   },
 });
 
@@ -53,5 +68,8 @@ export const {
   setSearchText,
   setFilter,
   toggleTheme,
+  deleteTodo,
+  startEdit,
+  updateTodo,
 } = todoSlice.actions;
 export default todoSlice.reducer;
